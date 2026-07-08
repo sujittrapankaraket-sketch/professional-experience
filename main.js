@@ -160,6 +160,52 @@ document.querySelectorAll('.vt-item').forEach(item => {
 const featured = document.querySelector('.vt-featured');
 if (featured) featured.classList.add('expanded');
 
+// ── TMK User Journey expand/collapse ──
+const tmkToggleBtn = document.getElementById('tmk-toggle-btn');
+const tmkCollapsible = document.getElementById('tmk-collapsible');
+if (tmkToggleBtn && tmkCollapsible) {
+  const toggleTmkJourney = () => {
+    const expanded = tmkCollapsible.classList.toggle('expanded');
+    tmkToggleBtn.classList.toggle('expanded', expanded);
+    tmkToggleBtn.setAttribute('aria-expanded', String(expanded));
+  };
+  tmkToggleBtn.addEventListener('click', toggleTmkJourney);
+  tmkToggleBtn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTmkJourney(); }
+  });
+}
+
+// ── Certificates carousel ──
+(function initCertCarousel() {
+  const track = document.getElementById('certTrack');
+  const dotsWrap = document.getElementById('certDots');
+  if (!track || !dotsWrap) return;
+
+  const slides = track.querySelectorAll('.cert-slide');
+  let idx = 0;
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'cert-dot';
+    dot.type = 'button';
+    dot.setAttribute('aria-label', `Go to certificate ${i + 1}`);
+    dot.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(dot);
+  });
+  const dots = dotsWrap.querySelectorAll('.cert-dot');
+
+  function render() {
+    track.style.transform = `translateX(-${idx * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  }
+  function goTo(i) {
+    idx = (i + slides.length) % slides.length;
+    render();
+  }
+  window.certNav = (dir) => goTo(idx + dir);
+  render();
+})();
+
 // ── Horizontal timeline card click → modal ──
 const modalOverlay = document.getElementById('modalOverlay');
 const modalContent = document.getElementById('modalContent');
@@ -347,7 +393,10 @@ const albums = {
   'insysc-ux-work': {
     title: 'กระบวนการทำงาน',
     sub: 'Intelligence System Corporation · Jun – Oct 2568',
-    images: ['insysc-ux/1.png','insysc-ux/2.png','insysc-ux/rfid-detail.png'],
+    images: [
+      'insysc-ux/1.png','insysc-ux/2.png','insysc-ux/rfid-detail.png',
+      ...Array.from({length: 17}, (_, i) => `work-gallery/${i + 1}.jpg`)
+    ],
     docs: [
       { name: 'Toyota Warehouse RFID Solution', file: 'insysc-ux/docs/toyota-rfid.pdf' },
       { name: 'Warehouse Solutions — One Page 1', file: 'insysc-ux/docs/warehouse-sol-1.pdf' },
@@ -391,7 +440,7 @@ const albums = {
   'tmk-photos': {
     title: 'TMK — ประมวลภาพการทำงาน',
     sub: 'Agricultural Trading System · ภาพบรรยากาศและการทำงานจริง',
-    images: [1,2,3,4,5,6,7,8,9,10].map(n => `tmk-photos/${n}.jpg`)
+    images: [1,2,3,4,5,6,7,8,9,10,11,12].map(n => `tmk-photos/${n}.jpg`)
   }
 };
 

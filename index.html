@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Inclusive+Sans:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=8" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
 </head>
@@ -272,6 +272,22 @@
                 </li>
               </ul>
 
+              <!-- Published research -->
+              <div class="research-panel">
+                <div class="research-panel-title"><span class="th-inline">งานวิจัยตีพิมพ์: ระบบจัดการสัญญาบำรุงรักษาซอฟต์แวร์</span><span class="en-inline">Published Research: Software Maintenance Contract Management System</span></div>
+                <p class="research-panel-text th">งานวิจัยตีพิมพ์ (มหาวิทยาลัยแม่โจ้) พัฒนาระบบ B2B/SaaS แบบรวมศูนย์ เพื่อดำเนินการแจ้งเตือนการต่ออายุสัญญาบำรุงรักษาซอฟต์แวร์แบบอัตโนมัติ ผ่านการแจ้งเตือนหลายช่วงเวลาที่ 30, 15 และ 7 วันก่อนสัญญาหมดอายุ ทดแทนการติดตามด้วยมือผ่าน Excel อีเมล และโทรศัพท์</p>
+                <p class="research-panel-text en">Published research (Maejo University) developing a centralized B2B/SaaS system that automates software maintenance contract renewals through multi-phase reminders sent at 30, 15, and 7 days before expiry — replacing manual tracking via Excel, email, and phone.</p>
+
+                <ul class="research-highlights">
+                  <li><span class="th-inline">พัฒนาด้วยสถาปัตยกรรมสามชั้น (Three-tier Architecture): React + Vite (Presentation Layer), RESTful API ด้วย Node.js/Express (Application Logic) และฐานข้อมูลเชิงสัมพันธ์ (Data Layer) พร้อม Scheduled Job คำนวณจำนวนวันก่อนหมดอายุและส่งการแจ้งเตือนตามรอบที่กำหนด</span><span class="en-inline">Built on a three-tier architecture: React + Vite (presentation), RESTful API with Node.js/Express (application logic), and a relational database (data layer), with a scheduled job computing days-to-expiry and triggering phased alerts.</span></li>
+                  <li><span class="th-inline">ออกแบบโมดูลหลัก ได้แก่ การจัดการลูกค้า การจัดการโปรเจกต์ การจัดการสัญญา การจัดการการต่ออายุ และการจัดการข้อซักถาม/ปัญหา โดยจำลองด้วย UML Use Case Diagram และ Crow's Foot ER Diagram</span><span class="en-inline">Designed core modules: customer management, project management, contract management, renewal management, and enquiry/issue handling, modeled with UML use case and Crow's Foot ER diagrams.</span></li>
+                  <li><span class="th-inline">อ้างอิงแนวคิด Contract Lifecycle Management และ Notification Theory (ความทันเวลา ความเกี่ยวข้อง ความสามารถในการนำไปปฏิบัติ ประสิทธิภาพของช่องทางแจ้งเตือน และภาระทางปัญญา)</span><span class="en-inline">Grounded in Contract Lifecycle Management and Notification Theory (timeliness, relevance, actionability, channel effectiveness, cognitive load).</span></li>
+                  <li><span class="th-inline">ผลการทดลองใช้งานจริงกับสัญญาที่ใกล้หมดอายุ 33 ฉบับ พบการต่ออายุ 13 ฉบับ (คิดเป็น 39.39% โดยรวม) โดยอัตราการต่ออายุสะสมตลอด 3 รอบการแจ้งเตือนสูงถึง 76.47% พร้อมวิเคราะห์ผลการต่ออายุแยกตามบริษัทและระยะเวลาสัญญา เพื่อใช้ในการวางกลยุทธ์รักษาฐานลูกค้า</span><span class="en-inline">Field results over 33 expiring contracts: 13 renewals (39.39% overall), with cumulative renewal reaching 76.47% across the three reminder phases; analyzed renewal performance by company and contract duration to inform retention strategy.</span></li>
+                </ul>
+
+                <div class="research-credit"><span class="th-inline">ผู้ร่วมวิจัย — ตีพิมพ์ในวารสารเทคโนโลยีสารสนเทศและนวัตกรรม มหาวิทยาลัยแม่โจ้ (2568)</span><span class="en-inline">Co-author — Published in Maejo University's information technology and innovation journal (2025)</span></div>
+              </div>
+
               <!-- Folder album -->
               <div class="vt-album-section">
                 <div class="vt-album-label"><span class="th-inline">ผลงานและกระบวนการทำงาน</span><span class="en-inline">Work Portfolio &amp; Process</span></div>
@@ -287,46 +303,6 @@
           </div>
         </div>
 
-        <!-- InSysc UX/UI -->
-        <div class="vt-item" id="job-insysc-ux">
-          <div class="vt-dot-col">
-            <div class="vt-dot"></div>
-            <div class="vt-line"></div>
-          </div>
-          <div class="vt-body">
-            <div class="vt-header">
-              <div class="vt-meta">
-                <div class="vt-period">Jun 2568 – Oct 2568 · <span class="th-inline">4 เดือน</span><span class="en-inline">4 months</span></div>
-                <div class="vt-role">UX/UI Designer</div>
-                <div class="vt-company">Intelligence System Corporation Co., Ltd. <span style="font-size:.75rem;opacity:.6">(Enterprise Solutions Provider)</span></div>
-                <div class="vt-badge badge-full">Full Time</div>
-              </div>
-              <div class="vt-expand-btn" aria-label="expand">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-              </div>
-            </div>
-            <div class="vt-summary th">เริ่มงานในตำแหน่ง UX/UI Designer และขยายบทบาทสู่ Business Analyst, Consultant และ Pre-sales ภายใน 4 เดือนแรก</div>
-            <div class="vt-summary en">Started as UX/UI Designer and expanded into Business Analyst, Consultant, and Pre-sales roles within the first 4 months</div>
-            <div class="vt-detail">
-              <ul class="detail-list">
-                <li><span class="th-inline">ออกแบบ UI ร่วมกับทีม พร้อมขยายบทบาทสู่งาน <strong>Business Analyst</strong> และ <strong>Consultant</strong> ในการเก็บ Requirement</span><span class="en-inline">Designed UI with the team while expanding into <strong>Business Analyst</strong> and <strong>Consultant</strong> roles for requirements gathering</span></li>
-                <li><span class="th-inline">รับหน้าที่จัดตั้งบูธใน <strong>Showcase ของพาร์ทเนอร์</strong> และ Consult ลูกค้าที่เข้าเยี่ยมชมโดยตรง</span><span class="en-inline">Managed booth setup at a <strong>Partner Showcase</strong> and directly consulted visiting clients</span></li>
-                <li><span class="th-inline">นำเสนอ <strong>Warehouse Management System (WMS)</strong> และ <strong>Warehouse Control System (WCS)</strong> ทั้งรูปแบบ Manual, Semi-Automation และ Automation ร่วมกับพาร์ทเนอร์</span><span class="en-inline">Presented <strong>Warehouse Management System (WMS)</strong> and <strong>Warehouse Control System (WCS)</strong> — Manual, Semi-Automation, and Full Automation — with partners</span></li>
-                <li><span class="th-inline">จัดทำ <strong>สื่อการขาย (Pre-sales)</strong> และ Presentation สำหรับผู้บริหาร</span><span class="en-inline">Created <strong>pre-sales materials</strong> and executive presentations</span></li>
-              </ul>
-              <div class="vt-album-section" style="margin-top:20px">
-                <div class="vt-album-label"><span class="th-inline">ผลงานและกระบวนการทำงาน</span><span class="en-inline">Work Portfolio &amp; Process</span></div>
-                <button class="folder-btn" onclick="openAlbum('insysc-ux-work')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="36" height="36">
-                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                  </svg>
-                  <span><span class="th-inline">กระบวนการทำงาน</span><span class="en-inline">Work Process</span></span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
         <!-- InSysc BA — MAIN FOCUS -->
         <div class="vt-item vt-featured" data-modal="job3">
           <div class="vt-dot-col">
@@ -336,7 +312,7 @@
           <div class="vt-body">
             <div class="vt-header">
               <div class="vt-meta">
-                <div class="vt-period">Oct 2568 – ปัจจุบัน</div>
+                <div class="vt-period">Jun 2568 – ปัจจุบัน</div>
                 <div class="vt-role">Business Analyst &amp; UX/UI Designer</div>
                 <div class="vt-company">Intelligence System Corporation Co., Ltd.</div>
                 <div class="vt-badge badge-current">Current</div>
@@ -345,14 +321,23 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
               </div>
             </div>
-            <div class="vt-summary th">ได้รับการโปรโมทเป็น Business Analyst หลังผ่านการทดลองงาน — ดูแลระบบซื้อขายผลผลิตทางการเกษตร End-to-End ในฐานะ BA หลัก ตั้งแต่ Jun 2568</div>
-            <div class="vt-summary en">Promoted to Business Analyst after probation — leading an agricultural trading system end-to-end as the primary BA since Jun 2568</div>
-            <div class="vt-promo-badge">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-              Promoted from UX/UI Designer · Oct 2568
-            </div>
+            <div class="vt-summary th">ดูแลระบบซื้อขายผลผลิตทางการเกษตร End-to-End ในฐานะ Business Analyst เพียงคนเดียว ควบคู่กับบทบาท UX/UI Designer</div>
+            <div class="vt-summary en">Managing an agricultural trading system end-to-end as the sole Business Analyst, alongside a UX/UI Designer role</div>
 
             <div class="vt-detail">
+              <ul class="detail-list">
+                <li><span class="th-inline">ดูแลระบบซื้อขายผลผลิตทางการเกษตร End-to-End ในฐานะ <strong>Business Analyst</strong> เพียงคนเดียว และได้รับหน้าที่จัดตั้งบูธใน <strong>Showcase ของพาร์ทเนอร์</strong> และ Consult ลูกค้าที่เข้าเยี่ยมชมโดยตรง รวมถึงจัดกิจกรรมนำเสนอ <strong>Warehouse Management System (WMS)</strong> และ <strong>Warehouse Control System (WCS)</strong> ทั้งรูปแบบ Manual, Semi-Automation และ Automation ร่วมกับพาร์ทเนอร์</span><span class="en-inline">Managed the agricultural trading system end-to-end as the sole <strong>Business Analyst</strong>, and was assigned to set up a booth at a <strong>Partner Showcase</strong>, consulting visiting clients directly — including hosting an event presenting the <strong>Warehouse Management System (WMS)</strong> and <strong>Warehouse Control System (WCS)</strong> in Manual, Semi-Automation, and Full Automation formats with partners</span></li>
+                <li><span class="th-inline">จัดทำ <strong>สื่อการขาย (Pre-sales)</strong> และ Presentation สำหรับผู้บริหาร</span><span class="en-inline">Created <strong>pre-sales materials</strong> and executive presentations</span></li>
+              </ul>
+              <div class="vt-album-section" style="margin-top:20px;margin-bottom:28px">
+                <div class="vt-album-label"><span class="th-inline">ผลงานและกระบวนการทำงาน</span><span class="en-inline">Work Portfolio &amp; Process</span></div>
+                <button class="folder-btn" onclick="openAlbum('insysc-ux-work')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="36" height="36">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                  </svg>
+                  <span><span class="th-inline">ภาพรวมการทำงาน</span><span class="en-inline">Work Overview</span></span>
+                </button>
+              </div>
 
               <!-- Project TMK — spotlight -->
               <div class="project-spotlight">
@@ -368,20 +353,100 @@
                 <!-- Project Description -->
                 <div class="ps-desc-block">
                   <p class="ps-desc-text">
-                    <span class="th-inline">ระบบซื้อขายผลผลิตทางการเกษตรแบบครบวงจร สำหรับโรงงานแปรรูปปาล์มน้ำมัน รองรับการซื้อขายผลผลิต (CPO, เมล็ดใน, เส้นใย และเปลือก) โดยเชื่อมต่อระบบชั่งน้ำหนักกับ POS และ SAP</span>
-                    <span class="en-inline">Led business analysis and documentation for an integrated weighbridge and point-of-sale system for a palm oil processing client, supporting agricultural produce trading operations (CPO, kernel, fiber, and shell products).</span>
+                    <span class="th-inline">ระบบรับซื้อผลผลิตปาล์มน้ำมันสำหรับบริษัทอุตสาหกรรมปาล์ม ซึ่งใช้งานจริงทั้งสำนักงานใหญ่และสาขากว่า 28 สาขา โดยระบบประกอบด้วย 3 ส่วนที่ทำงานเชื่อมต่อกัน ได้แก่ ระบบ POS ที่เป็น Windows Program สำหรับการรับซื้อและขาย ระบบประเมินคุณภาพผลผลิต และระบบ Back Office แบบ Web Responsive สำหรับบริหารจัดการข้อมูลและติดตามการดำเนินงาน ทั้งหมดเชื่อมต่อกับ SAP และ UOB Payment Gateway ผู้ใช้งานหลักประกอบด้วยเสมียนหน้าเครื่อง POS ฝ่ายจัดซื้อ ฝ่ายขาย และฝ่ายการเงิน</span>
+                    <span class="en-inline">An end-to-end palm oil procurement system for an industrial palm oil company, live in production across the head office and 28+ branches. It consists of three connected parts: a Windows-based POS for purchasing and sales, a produce quality assessment system, and a responsive web Back Office for data management and operations tracking — all integrated with SAP and the UOB Payment Gateway. Primary users include POS counter clerks, procurement, sales, and finance teams.</span>
                   </p>
-                  <div class="ps-desc-label">Key Contributions</div>
-                  <ul class="ps-contrib-list">
-                    <li><span class="th-inline">ออกแบบและจัดทำเอกสาร End-to-End Transaction Flow เชื่อม POS/ระบบชั่งน้ำหนักเข้ากับ SAP ครอบคลุมการซื้อขายตามสัญญา เอกสารบัญชี และการจัดการสต็อก</span><span class="en-inline">Designed and documented the end-to-end transaction flow integrating the POS/weighbridge system with SAP, covering contract-based trading, accounting documents, and stock management.</span></li>
-                    <li><span class="th-inline">ออกแบบ flow การซื้อผลผลิตจากเกษตรกรและการขายสินค้าผ่านการเชื่อมต่อ SAP ตั้งแต่รับ Sale Contract/Sale Order ไปจนถึงชั่งน้ำหนักและออก Delivery Order / Sale Invoice</span><span class="en-inline">Designed the produce procurement and sales flow via SAP integration, from receiving Sale Contract/Sale Order through weighing to issuing Delivery Order and Sale Invoice.</span></li>
-                    <li><span class="th-inline">ออกแบบโมดูล CRM สำหรับติดตามและบริหารความสัมพันธ์กับเกษตรกร เพื่อรักษาฐานซัพพลายเออร์สวนปาล์ม</span><span class="en-inline">Designed a CRM module for tracking and managing farmer relationships to retain the palm plantation supplier base.</span></li>
-                    <li><span class="th-inline">พัฒนาระบบบันทึกเวลาเข้า-ออกงานของพนักงาน พร้อมฟังก์ชันอนุมัติปิดกะ</span><span class="en-inline">Developed an employee time attendance system with shift-close approval functionality.</span></li>
-                    <li><span class="th-inline">ออกแบบระบบประเมินคุณภาพผลปาล์มที่เชื่อมกับ POS บันทึกผลประเมินเพื่อจัดเกรดรายสวน</span><span class="en-inline">Designed a palm fruit quality assessment system integrated with the POS, recording evaluation results to grade each plantation.</span></li>
-                    <li><span class="th-inline">ออกแบบระบบหลังบ้าน (Back-Office) พร้อมรายงานและ KPI Dashboard</span><span class="en-inline">Designed the back-office system with operational reporting and a KPI Dashboard.</span></li>
-                    <li><span class="th-inline">จัดทำ BRD และเอกสาร Requirements ตามมาตรฐาน SRS รวมถึง Swimlane, Process Flow และ Requirements Traceability Matrix สอดคล้องกับ ISO 29110 และ SDLC</span><span class="en-inline">Produced BRD and SRS-aligned requirements documentation, including swimlane diagrams, process flows, and a requirements traceability matrix in accordance with ISO 29110 and SDLC standards.</span></li>
-                    <li><span class="th-inline">บริหาร Change Request และสนับสนุน UAT 2 รอบจนถึง Go-Live</span><span class="en-inline">Managed change requests and supported two UAT rounds through to Go-Live.</span></li>
-                  </ul>
+
+                  <div class="ps-desc-label ps-journey-toggle" id="tmk-toggle-btn" role="button" tabindex="0" aria-expanded="false">
+                    <span class="th-inline">User Journey</span><span class="en-inline">User Journey</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                  </div>
+                  <div class="ps-collapsible" id="tmk-collapsible">
+                    <ul class="ps-journey-list">
+                      <li class="ps-journey-item">
+                        <div class="ps-journey-num">1</div>
+                        <div class="ps-journey-body">
+                          <div class="ps-journey-title"><span class="th-inline">เริ่มต้นที่การรับซื้อปาล์มจากชาวสวน</span><span class="en-inline">Starting with palm fruit procurement from growers</span></div>
+                          <ul class="ps-journey-sub">
+                            <li><span class="th-inline">ทุกเช้าเสมียนจะเปิดกะในระบบ POS และบันทึกยอดเงินสดเริ่มต้นของกะ เพื่อใช้สำหรับการชำระเงินสดให้กับผู้ขายระหว่างวัน</span><span class="en-inline">Every morning, the clerk opens a shift in the POS system and records the starting cash balance, used for cash payments to sellers during the day.</span></li>
+                            <li><span class="th-inline">เมื่อชาวสวนหรือผู้รับจ้างตัดปาล์มนำผลผลิตมาขาย รถจะเข้าจุดชั่งน้ำหนัก จากนั้นเสมียนจะบันทึกรายการรับซื้อในระบบ POS โดยระบบจะคำนวณน้ำหนักและราคารับซื้อเบื้องต้น</span><span class="en-inline">When a grower or harvesting contractor brings produce to sell, the truck passes through the weighing station; the clerk then records the purchase in the POS system, which calculates the weight and a preliminary purchase price.</span></li>
+                            <li><span class="th-inline">หากผู้ขายเป็นสวนที่อยู่ภายใต้มาตรฐาน RSPO ระบบจะตรวจสอบและตัดเครดิต RSPO ตามสิทธิ์ที่ได้รับในแต่ละปีโดยอัตโนมัติ</span><span class="en-inline">If the seller's plantation is RSPO-certified, the system automatically verifies and deducts RSPO credit based on their annual allocation.</span></li>
+                          </ul>
+                        </div>
+                      </li>
+                      <li class="ps-journey-item">
+                        <div class="ps-journey-num">2</div>
+                        <div class="ps-journey-body">
+                          <div class="ps-journey-title"><span class="th-inline">ประเมินคุณภาพปาล์ม</span><span class="en-inline">Assessing palm fruit quality</span></div>
+                          <ul class="ps-journey-sub">
+                            <li><span class="th-inline">หลังจากรับซื้อแล้ว เสมียนจะใช้ระบบประเมินผลเพื่อถ่ายรูปและบันทึกคุณภาพของผลปาล์ม เช่น ความสุก สิ่งเจือปน หรือคุณลักษณะอื่น ๆ ที่บริษัทใช้ในการกำหนดราคารับซื้อ</span><span class="en-inline">After purchasing, the clerk uses the assessment system to photograph and record fruit quality — ripeness, contaminants, and other traits the company uses to set the purchase price.</span></li>
+                            <li><span class="th-inline">ระบบจะนำผลการประเมินไปคำนวณราคาสุทธิที่ผู้ขายจะได้รับ</span><span class="en-inline">The system uses the assessment results to calculate the net price the seller receives.</span></li>
+                          </ul>
+                        </div>
+                      </li>
+                      <li class="ps-journey-item">
+                        <div class="ps-journey-num">3</div>
+                        <div class="ps-journey-body">
+                          <div class="ps-journey-title"><span class="th-inline">การชำระเงิน</span><span class="en-inline">Payment</span></div>
+                          <ul class="ps-journey-sub">
+                            <li><span class="th-inline">เมื่อราคาสุดท้ายถูกคำนวณแล้ว ผู้ขายสามารถเลือกได้ว่าจะรับเป็นเงินสดหรือเงินโอน</span><span class="en-inline">Once the final price is calculated, the seller can choose to receive payment in cash or by bank transfer.</span></li>
+                            <li><span class="th-inline">หากเป็นเงินโอน ระบบจะเชื่อมต่อกับ UOB Payment Gateway เพื่อทำรายการชำระเงิน และบันทึกผลการโอนกลับเข้ามาในระบบโดยอัตโนมัติ</span><span class="en-inline">For bank transfers, the system connects to the UOB Payment Gateway to process the payment and automatically records the transfer result back into the system.</span></li>
+                          </ul>
+                        </div>
+                      </li>
+                      <li class="ps-journey-item">
+                        <div class="ps-journey-num">4</div>
+                        <div class="ps-journey-body">
+                          <div class="ps-journey-title"><span class="th-inline">การดูแลความสัมพันธ์กับผู้ขาย</span><span class="en-inline">Managing seller relationships</span></div>
+                          <div class="ps-journey-text"><span class="th-inline">หลังจากการรับซื้อ ข้อมูลผู้ขายจะถูกส่งเข้าสู่ระบบ Back Office ซึ่งฝ่ายจัดซื้อสามารถติดตามประวัติการขาย รอบการเก็บเกี่ยว และวิเคราะห์ว่าผู้ขายรายใดยังไม่กลับมาขายในรอบถัดไป เพื่อวางแผนรักษาฐานผู้ขาย</span><span class="en-inline">After purchase, seller data flows into the Back Office, where procurement can track sales history and harvest cycles, and identify sellers who haven't returned in the next cycle to plan supplier retention.</span></div>
+                        </div>
+                      </li>
+                      <li class="ps-journey-item">
+                        <div class="ps-journey-num">5</div>
+                        <div class="ps-journey-body">
+                          <div class="ps-journey-title"><span class="th-inline">การโอนย้ายปาล์มจากสาขาไปสำนักงานใหญ่</span><span class="en-inline">Transferring produce from branch to head office</span></div>
+                          <ul class="ps-journey-sub">
+                            <li><span class="th-inline">เมื่อสะสมผลผลิตได้ตามรอบ โดยทั่วไปประมาณทุกสองวัน สาขาจะสร้างรายการโอนย้ายสินค้าไปยังสำนักงานใหญ่</span><span class="en-inline">Once produce accumulates over a cycle — typically every two days — the branch creates a stock transfer to the head office.</span></li>
+                            <li><span class="th-inline">ก่อนรถออก จะมีการชั่งน้ำหนักจริงอีกครั้ง หากน้ำหนักแตกต่างจากที่อยู่ในสต็อก ระบบสามารถปรับน้ำหนักให้ตรงกับของจริงก่อนทำรายการโอนย้าย</span><span class="en-inline">Before the truck departs, produce is weighed again; if the weight differs from stock records, the system can adjust it to match the actual weight before completing the transfer.</span></li>
+                          </ul>
+                        </div>
+                      </li>
+                      <li class="ps-journey-item">
+                        <div class="ps-journey-num">6</div>
+                        <div class="ps-journey-body">
+                          <div class="ps-journey-title"><span class="th-inline">การรับเข้าสำนักงานใหญ่</span><span class="en-inline">Receiving at the head office</span></div>
+                          <ul class="ps-journey-sub">
+                            <li><span class="th-inline">เมื่อรถเดินทางถึงสำนักงานใหญ่ เจ้าหน้าที่จะเลือกรายการโอนย้ายจากสาขาเพื่อรับสินค้าเข้าคลัง</span><span class="en-inline">When the truck arrives at the head office, staff select the branch transfer to receive the produce into stock.</span></li>
+                            <li><span class="th-inline">หากน้ำหนักที่ชั่งได้ที่สำนักงานใหญ่แตกต่างจากต้นทาง ระบบก็รองรับการปรับน้ำหนักในฝั่งรับเข้าเช่นกัน เพื่อให้ข้อมูลสต็อกถูกต้องตามสภาพจริง</span><span class="en-inline">If the weight measured at the head office differs from the origin, the system also supports adjusting the weight on the receiving side, keeping stock data accurate.</span></li>
+                          </ul>
+                        </div>
+                      </li>
+                      <li class="ps-journey-item">
+                        <div class="ps-journey-num">7</div>
+                        <div class="ps-journey-body">
+                          <div class="ps-journey-title"><span class="th-inline">การประเมินผลก่อนเข้าสู่กระบวนการผลิต</span><span class="en-inline">Quality assessment before production</span></div>
+                          <div class="ps-journey-text"><span class="th-inline">หลังจากรับสินค้าเข้าคลังแล้ว จะมีการประเมินคุณภาพปาล์มอีกครั้ง เพื่อใช้เป็นข้อมูลสำหรับการควบคุมคุณภาพก่อนเข้าสู่กระบวนการผลิต</span><span class="en-inline">After produce is received into stock, it is assessed again for quality control purposes before entering the production process.</span></div>
+                        </div>
+                      </li>
+                      <li class="ps-journey-item">
+                        <div class="ps-journey-num">8</div>
+                        <div class="ps-journey-body">
+                          <div class="ps-journey-title"><span class="th-inline">กระบวนการขายผลิตภัณฑ์หลังการแปรรูป</span><span class="en-inline">Selling finished products after processing</span></div>
+                          <ul class="ps-journey-sub">
+                            <li><span class="th-inline">เมื่อโรงงานแปรรูปปาล์มเป็นน้ำมันปาล์มดิบ (CPO) และผลิตภัณฑ์พลอยได้อื่น ๆ ฝ่ายขายจะรับใบสั่งขายจาก SAP</span><span class="en-inline">Once the factory processes palm fruit into crude palm oil (CPO) and other by-products, sales receives the sale order from SAP.</span></li>
+                            <li><span class="th-inline">จากนั้นเจ้าหน้าที่จะใช้ระบบ POS เพื่อชั่งน้ำหนักสินค้า ออกใบส่งสินค้า (Delivery Order) หรือ Sale Invoice และดำเนินการขายให้ลูกค้า</span><span class="en-inline">Staff then use the POS system to weigh the product, issue a Delivery Order or Sale Invoice, and complete the sale to the customer.</span></li>
+                          </ul>
+                        </div>
+                      </li>
+                      <li class="ps-journey-item">
+                        <div class="ps-journey-num">9</div>
+                        <div class="ps-journey-body">
+                          <div class="ps-journey-title"><span class="th-inline">การเชื่อมต่อกับ SAP</span><span class="en-inline">SAP integration throughout</span></div>
+                          <div class="ps-journey-text"><span class="th-inline">ตลอดทุกขั้นตอนของกระบวนการ ไม่ว่าจะเป็นการรับซื้อ การโอนย้าย การรับเข้า การขาย หรือการชำระเงิน ระบบจะส่ง Transaction ไปยัง SAP เพื่ออัปเดตบัญชีและสต็อก ทำให้ข้อมูลของทั้งองค์กรสอดคล้องกันแบบ End-to-End</span><span class="en-inline">Across every step of the process — purchasing, transferring, receiving, selling, or payment — the system sends transactions to SAP to update accounting and stock, keeping organization-wide data consistent end-to-end.</span></div>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
                 </div>
 
                 <!-- TMK Detailed Timeline -->
@@ -472,23 +537,32 @@
                     </div>
                   </div>
 
+                  <div class="tmkp tmkp-done">
+                    <div class="tmkp-dot-col"><div class="tmkp-dot"></div><div class="tmkp-line"></div></div>
+                    <div class="tmkp-body">
+                      <div class="tmkp-period">มีนาคม – มิถุนายน 2569</div>
+                      <div class="tmkp-title"><span class="th-inline">ดำเนินการสู่ UAT รอบที่ 2</span><span class="en-inline">Progressing to UAT Round 2</span></div>
+                      <ul class="tmkp-list">
+                        <li><span class="th-inline">อัปเดต <strong>Change Log / Release Notes</strong> ทุกรอบที่แก้ไขเอกสาร (SIT, SRS, BRD)</span><span class="en-inline">Updated <strong>Change Log / Release Notes</strong> for each document revision (SIT, SRS, BRD)</span></li>
+                        <li><span class="th-inline">จัดประชุม Integration ร่วมกับทีม SAP และ UOB</span><span class="en-inline">Conducted Integration meetings with SAP and UOB teams</span></li>
+                        <li><span class="th-inline">ประสานงาน Stakeholder เมื่อพบปัญหาระหว่างทดสอบ API ใน UAT และ Production Environment</span><span class="en-inline">Coordinated with stakeholders when API testing issues arose in UAT and Production environments</span></li>
+                        <li><span class="th-inline">ทำงานร่วมกับทีม QA และทดสอบระบบบันทึก Defect log</span><span class="en-inline">Worked with the QA team and tested the Defect log recording system</span></li>
+                        <li><span class="th-inline">จัดทำ UAT Plan, UAT Test Case, UAT Specification และสรุป UAT Report เพื่อให้ลูกค้า Acceptance Sign-off</span><span class="en-inline">Prepared UAT Plan, UAT Test Case, UAT Specification, and summarized UAT Report for client Acceptance Sign-off</span></li>
+                      </ul>
+                    </div>
+                  </div>
+
                   <div class="tmkp tmkp-active">
                     <div class="tmkp-dot-col"><div class="tmkp-dot"></div></div>
                     <div class="tmkp-body">
-                      <div class="tmkp-period">มีนาคม 2569 – ปัจจุบัน</div>
-                      <div class="tmkp-title"><span class="th-inline">ดำเนินการสู่ UAT รอบที่ 2 และ Go-Live</span><span class="en-inline">Progressing to UAT Round 2 and Go-Live</span></div>
+                      <div class="tmkp-period">มิถุนายน 2569 – ปัจจุบัน</div>
+                      <div class="tmkp-title"><span class="th-inline">จัดทำเอกสารส่งมอบก่อน Go-Live</span><span class="en-inline">Preparing Delivery Documentation for Go-Live</span></div>
                       <ul class="tmkp-list">
-                        <li><span class="th-inline">อัปเดต <strong>Change Log / Release Notes</strong> ทุกรอบที่แก้ไขเอกสาร (SIT, SRS, BRD) เพื่อการส่งมอบ</span><span class="en-inline">Updated <strong>Change Log / Release Notes</strong> for each document revision (SIT, SRS, BRD) for delivery</span></li>
-                        <li><span class="th-inline">ทดสอบระบบเป็นระยะตาม Sprint ที่พัฒนาเสร็จ</span><span class="en-inline">Periodic system testing per sprint completion</span></li>
-                        <li><span class="th-inline">จัดประชุม Integration ร่วมกับทีม SAP และ UOB</span><span class="en-inline">Conducted Integration meetings with SAP and UOB teams</span></li>
-                        <li><span class="th-inline">ประสานงาน Stakeholder เมื่อพบปัญหาระหว่างทดสอบ API ใน UAT และ Production Environment</span><span class="en-inline">Coordinated with stakeholders when API testing issues arose in UAT and Production environments</span></li>
-                        <li><span class="th-inline">ปัจจุบันอยู่ระหว่างจัดทำ UAT Plan, UAT Test Case และ User Manual สำหรับ Go-Live</span><span class="en-inline">Currently preparing UAT Plan, UAT Test Cases, and User Manual for Go-Live</span></li>
-                        <li><span class="th-inline">Weekly Meeting พร้อมจัดทำ MOM ทุกสัปดาห์</span><span class="en-inline">Weekly meetings with MOM prepared every week</span></li>
+                        <li><span class="th-inline">ปัจจุบันอยู่ระหว่างจัดทำเอกสารเพื่อส่งมอบทั้งหมด ได้แก่ User Manual, Project Progress, Business Continuity Plan, Operation Guide &amp; Maintenance</span><span class="en-inline">Currently preparing all delivery documentation, including User Manual, Project Progress, Business Continuity Plan, and Operation Guide &amp; Maintenance</span></li>
                       </ul>
                       <div class="tmkp-goal">
                         <div style="font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-600);margin-bottom:8px"><span class="th-inline">Project Plan ปัจจุบัน</span><span class="en-inline">Current Project Plan</span></div>
-                        <div><span class="th-inline">UAT รอบที่ 2 : <strong>26 มิถุนายน 2569</strong></span><span class="en-inline">UAT Round 2 : <strong>26 June 2026</strong></span></div>
-                        <div style="margin-top:4px"><span class="th-inline">Go-Live : <strong>17 กรกฎาคม 2569</strong></span><span class="en-inline">Go-Live : <strong>17 July 2026</strong></span></div>
+                        <div><span class="th-inline">Go-Live Production : <strong>1 กันยายน 2569</strong></span><span class="en-inline">Go-Live Production : <strong>1 September 2026</strong></span></div>
                       </div>
                     </div>
                   </div>
@@ -604,56 +678,17 @@
                 </div>
               </div>
 
-              <!-- Auto-scroll gallery -->
-              <div class="vt-album-label" style="margin-top:20px"><span class="th-inline">ประมวลภาพการทำงาน</span><span class="en-inline">Work Photo Gallery</span></div>
-              <div class="work-gallery-wrap">
-                <div class="work-gallery-track" id="workGalleryTrack">
-                  <img src="work-gallery/1.jpg" class="wg-img" onclick="openLightbox(this)"/>
-                  <img src="work-gallery/2.jpg" class="wg-img" onclick="openLightbox(this)"/>
-                  <img src="work-gallery/3.jpg" class="wg-img" onclick="openLightbox(this)"/>
-                  <img src="work-gallery/4.jpg" class="wg-img" onclick="openLightbox(this)"/>
-                  <img src="work-gallery/5.jpg" class="wg-img" onclick="openLightbox(this)"/>
-                  <img src="work-gallery/6.jpg" class="wg-img" onclick="openLightbox(this)"/>
-                  <img src="work-gallery/7.jpg" class="wg-img" onclick="openLightbox(this)"/>
-                  <img src="work-gallery/8.jpg" class="wg-img" onclick="openLightbox(this)"/>
-                  <img src="work-gallery/9.jpg" class="wg-img" onclick="openLightbox(this)"/>
-                  <img src="work-gallery/10.jpg" class="wg-img" onclick="openLightbox(this)"/>
-                  <img src="work-gallery/11.jpg" class="wg-img" onclick="openLightbox(this)"/>
-                  <img src="work-gallery/12.jpg" class="wg-img" onclick="openLightbox(this)"/>
-                  <img src="work-gallery/13.jpg" class="wg-img" onclick="openLightbox(this)"/>
-                  <img src="work-gallery/14.jpg" class="wg-img" onclick="openLightbox(this)"/>
-                  <img src="work-gallery/15.jpg" class="wg-img" onclick="openLightbox(this)"/>
-                  <img src="work-gallery/16.jpg" class="wg-img" onclick="openLightbox(this)"/>
-                  <img src="work-gallery/17.jpg" class="wg-img" onclick="openLightbox(this)"/>
-                  <!-- duplicate for seamless loop -->
-                  <img src="work-gallery/1.jpg" class="wg-img" aria-hidden="true"/>
-                  <img src="work-gallery/2.jpg" class="wg-img" aria-hidden="true"/>
-                  <img src="work-gallery/3.jpg" class="wg-img" aria-hidden="true"/>
-                  <img src="work-gallery/4.jpg" class="wg-img" aria-hidden="true"/>
-                  <img src="work-gallery/5.jpg" class="wg-img" aria-hidden="true"/>
-                  <img src="work-gallery/6.jpg" class="wg-img" aria-hidden="true"/>
-                  <img src="work-gallery/7.jpg" class="wg-img" aria-hidden="true"/>
-                  <img src="work-gallery/8.jpg" class="wg-img" aria-hidden="true"/>
-                  <img src="work-gallery/9.jpg" class="wg-img" aria-hidden="true"/>
-                  <img src="work-gallery/10.jpg" class="wg-img" aria-hidden="true"/>
-                  <img src="work-gallery/11.jpg" class="wg-img" aria-hidden="true"/>
-                  <img src="work-gallery/12.jpg" class="wg-img" aria-hidden="true"/>
-                  <img src="work-gallery/13.jpg" class="wg-img" aria-hidden="true"/>
-                  <img src="work-gallery/14.jpg" class="wg-img" aria-hidden="true"/>
-                  <img src="work-gallery/15.jpg" class="wg-img" aria-hidden="true"/>
-                  <img src="work-gallery/16.jpg" class="wg-img" aria-hidden="true"/>
-                  <img src="work-gallery/17.jpg" class="wg-img" aria-hidden="true"/>
-                </div>
-              </div>
 
               <!-- Future plans -->
               <div class="future-plan">
                 <div class="fp-header">
-                  <div class="fp-icon"></div>
+  
                   <div class="fp-title"><span class="th-inline">แผนอนาคต</span><span class="en-inline">Future Plans</span></div>
                 </div>
-                <p class="fp-text th">ดิฉันอยากเติบโตในองค์กรที่ได้พัฒนาตัวเองอย่างต่อเนื่อง สิ่งที่ขับเคลื่อนดิฉันคือการได้เห็น User ใช้งานระบบที่ดิฉันออกแบบได้จริง เพราะมันคือเครื่องพิสูจน์ว่าสิ่งที่คิดสร้างคุณค่าได้จริง — และสิ่งเหล่านั้นทำให้ดิฉันภูมิใจในตัวเอง เป็นเหมือนไฟในการทำงาน ดิฉันรักการเรียนรู้สิ่งใหม่ และตั้งใจเติบโตในเส้นทาง Product เพื่อสร้างโซลูชันที่ช่วยให้การทำงานของผู้คนง่ายและมีความหมายมากขึ้น</p>
-                <p class="fp-text en">I aspire to grow within an organization that fosters continuous development. What drives me is seeing real users work with systems I have designed — it is proof that what I create delivers genuine value, and that gives me a deep sense of pride and purpose. I am passionate about learning and committed to developing along the Product path, building solutions that make people's work simpler and more meaningful.</p>
+                <p class="fp-text th">ดิฉันต้องการเติบโตในองค์กรที่เปิดโอกาสให้ได้เรียนรู้และพัฒนาตัวเองอย่างต่อเนื่อง ทั้งในด้านธุรกิจ เทคโนโลยี และการทำงานร่วมกับผู้คนหลากหลายฝ่าย ซึ่งสิ่งที่ขับเคลื่อนดิฉันในการทำงานคือการได้เห็นผู้ใช้งานสามารถนำระบบที่ดิฉันมีส่วนร่วมในการออกแบบไปใช้ได้จริง และระบบนั้นช่วยแก้ปัญหาหรือทำให้การทำงานของเขาง่ายขึ้น สำหรับดิฉัน นั่นคือเครื่องพิสูจน์ว่าสิ่งที่เราออกแบบสามารถสร้างคุณค่าให้กับธุรกิจและผู้ใช้งานได้จริง ซึ่งเป็นความภูมิใจและเป็นแรงผลักดันให้ดิฉันอยากพัฒนาตัวเองอยู่เสมอ ดิฉันเป็นคนที่สนุกกับการเรียนรู้สิ่งใหม่ ไม่ว่าจะเป็นเทคโนโลยี เครื่องมือ หรือแนวคิดในการพัฒนาผลิตภัณฑ์ และในระยะยาว ดิฉันตั้งใจเติบโตในสายงาน Product Management เพราะอยากเป็นคนที่สามารถเชื่อมโยงความต้องการของผู้ใช้งานเข้ากับเป้าหมายของธุรกิจ และผลักดันให้เกิดผลิตภัณฑ์ที่สร้างคุณค่าได้จริง</p>
+                <p class="fp-text en">I am looking for an organization where I can continuously learn, grow, and challenge myself, not only in business and technology but also through collaborating with people from different functions.</p>
+                <p class="fp-text en" style="margin-top:12px">What truly motivates me is seeing users successfully use a system that I helped design. When a solution solves their problems or makes their work easier, it shows me that what I created has real value for both the users and the business. That is something I take great pride in, and it inspires me to keep improving myself.</p>
+                <p class="fp-text en" style="margin-top:12px">I genuinely enjoy learning new technologies, tools, and product development approaches. In the long term, my goal is to grow into a Product Manager role, where I can bridge user needs with business objectives and help build products that create meaningful value and make a real impact.</p>
               </div>
 
             </div>
@@ -662,6 +697,42 @@
 
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── CERTIFICATES ───────────────────────── -->
+<section class="section section-dark" id="certificates">
+  <div class="container wide">
+    <div class="section-label light">Session 03</div>
+    <h2 class="section-title light"><span class="th-inline">ใบรับรอง</span><span class="en-inline">Certificates</span></h2>
+
+    <div class="cert-carousel">
+      <button class="cert-nav cert-prev" onclick="certNav(-1)" aria-label="Previous certificate">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="cert-track-wrap">
+        <div class="cert-track" id="certTrack">
+          <div class="cert-slide">
+            <img src="certificates/scrum-master.png" alt="Introduction to Scrum Master Profession certificate" class="cert-img gs-img" onclick="openLightbox(this)"/>
+            <div class="cert-caption">
+              <div class="cert-name">Introduction to Scrum Master Profession</div>
+              <div class="cert-issuer">SkillUp · Coursera — Jun 2026</div>
+            </div>
+          </div>
+          <div class="cert-slide">
+            <img src="certificates/cyber-security.png" alt="Basic Cyber Security Training certificate" class="cert-img gs-img" onclick="openLightbox(this)"/>
+            <div class="cert-caption">
+              <div class="cert-name">Basic Cyber Security Training</div>
+              <div class="cert-issuer">INET MS — Nov 2023 · <span class="th-inline">คะแนน</span><span class="en-inline">Score</span> 94%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="cert-nav cert-next" onclick="certNav(1)" aria-label="Next certificate">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+    <div class="cert-dots" id="certDots"></div>
   </div>
 </section>
 
@@ -737,6 +808,6 @@
   </div>
 </div>
 
-<script src="main.js"></script>
+<script src="main.js?v=5"></script>
 </body>
 </html>
