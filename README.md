@@ -7,6 +7,7 @@ Source of https://professional-experience.vercel.app (Vercel project `sujittrapa
 - `style.css` — design tokens, layout, responsive rules, `prefers-reduced-motion` handling.
 - `main.js` — language toggle, nav, reveal-on-scroll, hero scroll story, tabs. No dependencies.
 - `assets/img/` — optimised WebP images (sky and grass are generated illustrations).
+- `assets/resume/` — resume PDF (`Sujittra-Pankaraket-Resume.pdf`, shown in the Contact-section Resume modal and offered for download) and `resume-page-1.webp`, the page image used where the browser cannot embed PDFs (iOS, most mobile). Replace both when the resume changes.
 
 ## Local preview
     python3 -m http.server 8800   # then open http://127.0.0.1:8800/  (add ?lang=en for English)

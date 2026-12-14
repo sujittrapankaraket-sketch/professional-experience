@@ -395,6 +395,61 @@
 
 
   /* ------------------------------------------------------------------ *
+   * Resume preview: inline PDF where the browser can embed it, rendered page image otherwise
+   * ------------------------------------------------------------------ */
+  var rm = $('#rm');
+  if (rm) {
+    var rmPanel = $('#rmPanel'), rmClose = $('#rmClose'), rmFrame = $('#rmFrame'), rmPages = $('#rmPages'), rmImg = $('#rmImg');
+    var rmDown = $('#rmDownload'), rmNew = $('#rmNew');
+    var rmOpener = null, rmInerted = [];
+    var rmPdf = rmDown.getAttribute('href');
+    var rmIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var rmInline = !rmIOS && navigator.pdfViewerEnabled === true;
+
+    function rmOpen(opener) {
+      rmOpener = opener || document.activeElement;
+      if (rmInline) {
+        if (!rmFrame.getAttribute('src')) rmFrame.src = rmPdf + '#toolbar=0&navpanes=0&view=FitH';
+        rmFrame.hidden = false; rmPages.hidden = true;
+      } else {
+        if (!rmImg.getAttribute('src')) rmImg.src = 'assets/resume/resume-page-1.webp';
+        rmPages.hidden = false; rmFrame.hidden = true;
+      }
+      rm.hidden = false;
+      document.body.classList.add('rm-open');
+      rmInerted = Array.prototype.filter.call(document.body.children, function (el) { return el !== rm && el.tagName !== 'SCRIPT' && !el.hasAttribute('inert'); });
+      rmInerted.forEach(function (el) { el.setAttribute('inert', ''); });
+      rmClose.focus();
+    }
+    function rmShut() {
+      if (rm.hidden) return;
+      rm.hidden = true;
+      document.body.classList.remove('rm-open');
+      rmInerted.forEach(function (el) { el.removeAttribute('inert'); });
+      rmInerted = [];
+      if (rmOpener && rmOpener.focus) rmOpener.focus();
+    }
+    document.addEventListener('click', function (e) {
+      var o = e.target.closest ? e.target.closest('[data-resume-open]') : null;
+      if (o) { e.preventDefault(); rmOpen(o); }
+    });
+    rmClose.addEventListener('click', rmShut);
+    rm.addEventListener('click', function (e) { if (e.target === rm) rmShut(); });
+    document.addEventListener('keydown', function (e) {
+      if (rm.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); rmShut(); }
+      else if (e.key === 'Tab') {
+        var f = [rmDown, rmNew, rmClose];
+        var i = f.indexOf(document.activeElement);
+        if (i === -1) { e.preventDefault(); f[0].focus(); return; }
+        if (e.shiftKey && i === 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+  }
+
+
+  /* ------------------------------------------------------------------ *
    * Case studies: switch (Agricultural Trading System / CRM & DMS / Online Laboratory Accreditation System) and expand / collapse
    * ------------------------------------------------------------------ */
   var caseEl = $('#case');
