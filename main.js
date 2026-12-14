@@ -1,574 +1,486 @@
-// ── Three.js Wireframe Terrain ──
-(function initTerrain() {
-  const canvas = document.getElementById('terrainCanvas');
-  if (!canvas || typeof THREE === 'undefined') return;
+/* Sujittra Pankaraket — portfolio. No dependencies. */
+(function () {
+  'use strict';
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setClearColor(0x000000, 1);
+  var root = document.documentElement;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x000000, 0.018);
-
-  const W = canvas.parentElement.clientWidth || window.innerWidth;
-  const H = canvas.parentElement.clientHeight || window.innerHeight;
-  renderer.setSize(W, H);
-
-  const camera = new THREE.PerspectiveCamera(55, W / H, 0.1, 1000);
-  camera.position.set(0, 18, 55);
-  camera.lookAt(0, -2, 0);
-
-  // ── Terrain geometry ──
-  const SEG = 120;
-  const SIZE = 180;
-  const geo = new THREE.PlaneGeometry(SIZE, SIZE, SEG, SEG);
-  geo.rotateX(-Math.PI / 2.8);
-
-  // Store original positions for animation
-  const positions = geo.attributes.position;
-  const origY = new Float32Array(positions.count);
-  for (let i = 0; i < positions.count; i++) {
-    // Create mountain-like terrain using noise approximation
-    const x = positions.getX(i);
-    const z = positions.getZ(i);
-    const nx = x / SIZE * 4;
-    const nz = z / SIZE * 4;
-    // Multi-octave noise approximation
-    let h = 0;
-    h += Math.sin(nx * 1.2) * Math.cos(nz * 1.1) * 8;
-    h += Math.sin(nx * 2.5 + 1) * Math.cos(nz * 2.3 + 0.5) * 4;
-    h += Math.sin(nx * 5 + 2) * Math.cos(nz * 4.8 + 1.2) * 2;
-    h += Math.sin(nx * 0.6 - 0.5) * Math.cos(nz * 0.7 + 0.3) * 6;
-    // Push mountains toward center-left
-    const distFromCenter = Math.sqrt((x / SIZE * 2 + 0.3) ** 2 + (z / SIZE * 2) ** 2);
-    h *= Math.max(0, 1.4 - distFromCenter * 0.8);
-    // Flatten foreground (near camera)
-    const normZ = (z / SIZE + 0.5);
-    if (normZ > 0.55) h *= Math.max(0, 1 - (normZ - 0.55) * 5);
-    positions.setY(i, h);
-    origY[i] = h;
-  }
-  geo.computeVertexNormals();
-
-  const mat = new THREE.MeshBasicMaterial({
-    color: 0x1a5aff,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.55,
-  });
-
-  const terrain = new THREE.Mesh(geo, mat);
-  scene.add(terrain);
-
-  // Second subtle layer (slightly offset, dimmer)
-  const mat2 = new THREE.MeshBasicMaterial({
-    color: 0x0033cc,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.18,
-  });
-  const terrain2 = new THREE.Mesh(geo.clone(), mat2);
-  terrain2.position.y = 0.3;
-  scene.add(terrain2);
-
-  // ── Animate ──
-  let t = 0;
-  function animate() {
-    requestAnimationFrame(animate);
-    t += 0.004;
-
-    // Animate terrain vertices (flowing wave)
-    const pos = terrain.geometry.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i);
-      const z = pos.getZ(i);
-      const wave = Math.sin(x * 0.06 + t) * Math.cos(z * 0.08 + t * 0.7) * 1.2;
-      pos.setY(i, origY[i] + wave);
-    }
-    pos.needsUpdate = true;
-    terrain2.geometry.attributes.position.copy(pos);
-    terrain2.geometry.attributes.position.needsUpdate = true;
-
-    renderer.render(scene, camera);
-  }
-  animate();
-
-  // Resize
-  window.addEventListener('resize', () => {
-    const w = canvas.parentElement.clientWidth || window.innerWidth;
-    const h = canvas.parentElement.clientHeight || window.innerHeight;
-    renderer.setSize(w, h);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  });
-})();
-
-// ── Scroll reveal ──
-const scrollRevealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      scrollRevealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.15 });
-document.querySelectorAll('.scroll-reveal').forEach(el => scrollRevealObserver.observe(el));
-
-// ── Lottie TMK icon ──
-(function initLottie() {
-  const el = document.getElementById('lottie-tmk');
-  if (!el || typeof lottie === 'undefined') return;
-  lottie.loadAnimation({
-    container: el,
-    renderer: 'svg',
-    loop: true,
-    autoplay: true,
-    path: 'date-palm.json'
-  });
-  // Tint to blue via CSS filter
-  el.style.filter = 'invert(35%) sepia(90%) saturate(600%) hue-rotate(200deg)';
-})();
-
-// ── Nav scroll effect ──
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 20);
-});
-
-// ── Reveal on scroll ──
-const reveals = document.querySelectorAll('[data-reveal]');
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) {
-      setTimeout(() => e.target.classList.add('visible'), i * 80);
-      revealObserver.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.1 });
-reveals.forEach(el => revealObserver.observe(el));
-
-// ── Vertical timeline expand/collapse ──
-document.querySelectorAll('.vt-item').forEach(item => {
-  const btn = item.querySelector('.vt-expand-btn');
-  const header = item.querySelector('.vt-header');
-  const toggle = () => item.classList.toggle('expanded');
-  if (btn) btn.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
-  if (header) header.addEventListener('click', toggle);
-});
-
-// Auto-expand the featured item
-const featured = document.querySelector('.vt-featured');
-if (featured) featured.classList.add('expanded');
-
-// ── TMK User Journey expand/collapse ──
-const tmkToggleBtn = document.getElementById('tmk-toggle-btn');
-const tmkCollapsible = document.getElementById('tmk-collapsible');
-if (tmkToggleBtn && tmkCollapsible) {
-  const toggleTmkJourney = () => {
-    const expanded = tmkCollapsible.classList.toggle('expanded');
-    tmkToggleBtn.classList.toggle('expanded', expanded);
-    tmkToggleBtn.setAttribute('aria-expanded', String(expanded));
+  /* ------------------------------------------------------------------ *
+   * Language (TH / EN)
+   * ------------------------------------------------------------------ */
+  var DESC = {
+    th: 'พอร์ตโฟลิโอของสุจิตรา ปานการะเกตุ — Product Owner, Product Analyst และ Product Manager ในกรุงเทพฯ ผลงานด้านระบบ CRM, DMS, POS, ระบบรับรองห้องปฏิบัติการ และระบบอัตโนมัติคลังสินค้า ตั้งแต่ TOR จนถึง go-live',
+    en: 'Portfolio of Sujittra Pankaraket — Product Owner, Product Analyst and Product Manager in Bangkok. CRM, DMS, POS, laboratory accreditation and warehouse automation: from TOR to go-live.'
   };
-  tmkToggleBtn.addEventListener('click', toggleTmkJourney);
-  tmkToggleBtn.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTmkJourney(); }
-  });
-}
+  $$('img[data-alt-th]').forEach(function (img) { img.dataset.altEn = img.getAttribute('alt') || ''; });
 
-// ── Certificates carousel ──
-(function initCertCarousel() {
-  const track = document.getElementById('certTrack');
-  const dotsWrap = document.getElementById('certDots');
-  if (!track || !dotsWrap) return;
-
-  const slides = track.querySelectorAll('.cert-slide');
-  let idx = 0;
-
-  slides.forEach((_, i) => {
-    const dot = document.createElement('button');
-    dot.className = 'cert-dot';
-    dot.type = 'button';
-    dot.setAttribute('aria-label', `Go to certificate ${i + 1}`);
-    dot.addEventListener('click', () => goTo(i));
-    dotsWrap.appendChild(dot);
-  });
-  const dots = dotsWrap.querySelectorAll('.cert-dot');
-
-  function render() {
-    track.style.transform = `translateX(-${idx * 100}%)`;
-    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  function setLang(l, persist) {
+    root.dataset.lang = l;
+    root.lang = l;
+    var meta = $('meta[name="description"]');
+    if (meta) meta.setAttribute('content', DESC[l]);
+    $$('img[data-alt-th]').forEach(function (img) { img.alt = l === 'th' ? img.dataset.altTh : img.dataset.altEn; });
+    if (persist) { try { localStorage.setItem('lang', l); } catch (e) { /* ignore */ } }
+    measure();
+    place();
+    if (typeof lbRefresh === 'function') lbRefresh();
   }
-  function goTo(i) {
-    idx = (i + slides.length) % slides.length;
-    render();
-  }
-  window.certNav = (dir) => goTo(idx + dir);
-  render();
-})();
 
-// ── Horizontal timeline card click → modal ──
-const modalOverlay = document.getElementById('modalOverlay');
-const modalContent = document.getElementById('modalContent');
-const modalClose   = document.getElementById('modalClose');
-
-const htModals = {
-  pre1: {
-    title: 'Freelance Jobs',
-    period: '<span class="th-inline">2561 – 2565 (ม.4 – ปี 1)</span><span class="en-inline">2018 – 2022 (Grade 10 – Year 1)</span>',
-    content: `
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div style="display:flex;align-items:center;gap:10px">
-          <span style="background:rgba(37,99,235,.15);color:#60a5fa;padding:3px 12px;border-radius:50px;font-size:.72rem;font-weight:700;letter-spacing:.06em">INSTAGRAM</span>
-          <span style="font-size:.85rem;color:rgba(255,255,255,.55)">@shouldme.plss</span>
-        </div>
-        <ul style="display:flex;flex-direction:column;gap:10px;list-style:none;padding:0">
-          <li style="font-size:.88rem;color:rgba(255,255,255,.78);line-height:1.6;padding-left:16px;position:relative">
-            <span style="position:absolute;left:0;color:#60a5fa">·</span>
-            <span class="th-inline">เปิดเพจใน <strong style="color:#fff">Instagram</strong> เพื่อหาลูกค้า และทำการตลาดด้วยตัวเอง</span>
-            <span class="en-inline">Launched an <strong style="color:#fff">Instagram</strong> page to attract clients and self-managed all marketing.</span>
-          </li>
-          <li style="font-size:.88rem;color:rgba(255,255,255,.78);line-height:1.6;padding-left:16px;position:relative">
-            <span style="position:absolute;left:0;color:#60a5fa">·</span>
-            <span class="th-inline">เริ่มต้นจากการรับทำ<strong style="color:#fff">งานเอกสาร</strong>ที่ต้องใช้คอมพิวเตอร์ ช่วงนั้นยืมโน๊ตบุ๊คของคุณป้าเพื่อทำงานพิเศษ</span>
-            <span class="en-inline">Started with <strong style="color:#fff">document work</strong> requiring a computer — used a relative's laptop to take on freelance jobs.</span>
-          </li>
-          <li style="font-size:.88rem;color:rgba(255,255,255,.78);line-height:1.6;padding-left:16px;position:relative">
-            <span style="position:absolute;left:0;color:#60a5fa">·</span>
-            <span class="th-inline">เมื่อ <strong style="color:#fff">Canva เปิดตัว</strong> ก็เริ่มรับงาน Graphic Design เพิ่มขึ้น</span>
-            <span class="en-inline">When <strong style="color:#fff">Canva launched</strong>, expanded into Graphic Design work.</span>
-          </li>
-        </ul>
-        <div style="margin-top:8px">
-          <p style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:10px">
-            <span class="th-inline">ภาพผลงาน — คลิกเพื่อขยาย</span><span class="en-inline">Portfolio — Click to Enlarge</span>
-          </p>
-          <div class="modal-gallery">
-            <img src="freelance-ig.jpg" alt="Shouldme.plss Instagram" class="gallery-thumb" onclick="openLightbox(this)" onerror="this.parentElement.innerHTML='<div style=\\'background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.15);border-radius:10px;padding:30px;text-align:center;font-size:.78rem;color:rgba(255,255,255,.3)\\'>[ รูปผลงาน — จะแนบภายหลัง ]</div>'"/>
-          </div>
-        </div>
-      </div>
-    `
-  },
-  pre2: {
-    title: 'Graphic Designer',
-    period: '<span class="th-inline">2565 – ปัจจุบัน</span><span class="en-inline">2022 – Present</span>',
-    content: `
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <span style="background:rgba(37,99,235,.15);color:#60a5fa;padding:3px 12px;border-radius:50px;font-size:.72rem;font-weight:700;letter-spacing:.06em">FREELANCE PART-TIME</span>
-          <span style="font-size:.85rem;color:rgba(255,255,255,.55)">Gelate · <span class="th-inline">บริษัท หวานเย็นสากล จำกัด</span><span class="en-inline">Waan Yen Sakon Co., Ltd.</span></span>
-        </div>
-        <ul style="display:flex;flex-direction:column;gap:10px;list-style:none;padding:0">
-          <li style="font-size:.88rem;color:rgba(255,255,255,.78);line-height:1.6;padding-left:16px;position:relative">
-            <span style="position:absolute;left:0;color:#60a5fa">·</span>
-            <span class="th-inline">ดูแล <strong style="color:#fff">Artwork</strong> ทั้งหมดตามความต้องการของร้าน Gelate</span>
-            <span class="en-inline">Managed all <strong style="color:#fff">Artwork</strong> production based on Gelate's requirements.</span>
-          </li>
-          <li style="font-size:.88rem;color:rgba(255,255,255,.78);line-height:1.6;padding-left:16px;position:relative">
-            <span style="position:absolute;left:0;color:#60a5fa">·</span>
-            <span class="th-inline">งาน <strong style="color:#fff">Media Advertising</strong> — โฆษณาบน Social Media ทุก Campaign</span>
-            <span class="en-inline"><strong style="color:#fff">Media Advertising</strong> — produced social media advertising for every campaign.</span>
-          </li>
-          <li style="font-size:.88rem;color:rgba(255,255,255,.78);line-height:1.6;padding-left:16px;position:relative">
-            <span style="position:absolute;left:0;color:#60a5fa">·</span>
-            <span class="th-inline">งาน <strong style="color:#fff">Brand Signs &amp; Materials</strong> — ป้ายร้าน, Sticker Label, Cone Wrap, Cup Wrap, Packaging</span>
-            <span class="en-inline"><strong style="color:#fff">Brand Signs &amp; Materials</strong> — store signage, sticker labels, cone wraps, cup wraps, and packaging.</span>
-          </li>
-        </ul>
-        <div style="margin-top:4px">
-          <p style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:12px">
-            <span class="th-inline">ผลงาน — คลิกรูปเพื่อขยาย</span><span class="en-inline">Portfolio — Click to Enlarge</span>
-          </p>
-          <div class="gallery-slideshow" id="gelate-gallery">
-            <div class="gs-track" id="gelate-track">
-              <img src="gelate-3.png" class="gs-img" onclick="openLightbox(this)" alt="Gelate Brand Signs & Materials"/>
-              <img src="gelate-4.png" class="gs-img" onclick="openLightbox(this)" alt="Gelate Brand Signs Blizz Cone Wrap"/>
-              <img src="gelate-5.png" class="gs-img" onclick="openLightbox(this)" alt="Gelate Sticker Labels"/>
-              <img src="gelate-6.png" class="gs-img" onclick="openLightbox(this)" alt="Gelate Cone Wraps Flavors"/>
-            </div>
-            <div class="gs-controls">
-              <button class="gs-btn" onclick="slideGallery('gelate-track',-1)">‹</button>
-              <button class="gs-btn" onclick="slideGallery('gelate-track', 1)">›</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    `
-  },
-  pre3: {
-    title: 'Admin & Content Creator',
-    period: '<span class="th-inline">2565 – ปัจจุบัน</span><span class="en-inline">2022 – Present</span>',
-    content: `
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <span style="background:rgba(37,99,235,.15);color:#60a5fa;padding:3px 12px;border-radius:50px;font-size:.72rem;font-weight:700;letter-spacing:.06em">PART-TIME</span>
-          <span style="font-size:.85rem;color:rgba(255,255,255,.55)">Gelate · <span class="th-inline">ร้านโปรเต้ (ร้านสัตว์เลี้ยง)</span><span class="en-inline">Pro-Te Pet Shop</span></span>
-        </div>
-        <ul style="display:flex;flex-direction:column;gap:10px;list-style:none;padding:0">
-          <li style="font-size:.88rem;color:rgba(255,255,255,.78);line-height:1.6;padding-left:16px;position:relative">
-            <span style="position:absolute;left:0;color:#60a5fa">·</span>
-            <span class="th-inline">ดูแล <strong style="color:#fff">เพจ Social Media</strong> ของร้าน Gelate และร้านโปรเต้</span>
-            <span class="en-inline">Managed <strong style="color:#fff">Social Media pages</strong> for Gelate and Pro-Te Pet Shop.</span>
-          </li>
-          <li style="font-size:.88rem;color:rgba(255,255,255,.78);line-height:1.6;padding-left:16px;position:relative">
-            <span style="position:absolute;left:0;color:#60a5fa">·</span>
-            <span class="th-inline"><strong style="color:#fff">คิด Content</strong> และออกแบบรูปภาพลงในช่องทางโซเชียลมีเดีย</span>
-            <span class="en-inline"><strong style="color:#fff">Created content strategies</strong> and designed visual assets for social media channels.</span>
-          </li>
-        </ul>
-        <div style="margin-top:4px">
-          <p style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:12px">
-            <span class="th-inline">ผลงาน — คลิกรูปเพื่อขยาย</span><span class="en-inline">Portfolio — Click to Enlarge</span>
-          </p>
-          <div class="gallery-slideshow">
-            <div class="gs-track" id="content-track">
-              <img src="content-1.png" class="gs-img" onclick="openLightbox(this)" alt="Content Gelate"/>
-              <img src="content-2.png" class="gs-img" onclick="openLightbox(this)" alt="Content Pro-Te"/>
-            </div>
-            <div class="gs-controls">
-              <button class="gs-btn" onclick="slideGallery('content-track',-1)">‹</button>
-              <button class="gs-btn" onclick="slideGallery('content-track', 1)">›</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    `
-  }
-};
-
-document.querySelectorAll('.ht-card').forEach(card => {
-  card.addEventListener('click', () => {
-    const key = card.dataset.modal;
-    const data = htModals[key];
-    if (!data) return;
-    modalContent.innerHTML = `
-      <div style="margin-bottom:20px">
-        <div style="font-size:.72rem;font-weight:700;color:#60a5fa;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">${data.period}</div>
-        <h3 style="font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:4px">${data.title}</h3>
-      </div>
-      ${data.content}
-    `;
-    modalOverlay.classList.add('open');
+  var langBtn = $('#langBtn');
+  langBtn.addEventListener('click', function () {
+    setLang(root.dataset.lang === 'th' ? 'en' : 'th', true);
   });
-});
 
-// ── Pre-grad timeline animation ──
-(function initTimelineAnim() {
-  const line1 = document.getElementById('htLine1');
-  const line2 = document.getElementById('htLine2');
-  const dotImg3 = document.getElementById('htDotImg3');
-  if (!line1 || !line2 || !dotImg3) return;
+  /* ------------------------------------------------------------------ *
+   * Mobile menu
+   * ------------------------------------------------------------------ */
+  var menuBtn = $('#menuBtn');
+  var menu = $('#menu');
+  function toggleMenu(open) {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+  }
+  menuBtn.addEventListener('click', function () { toggleMenu(menu.hidden); });
+  $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { toggleMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { toggleMenu(false); menuBtn.focus(); } });
 
-  let triggered = false;
-  const observer = new IntersectionObserver((entries) => {
-    if (triggered) return;
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        triggered = true;
-        observer.disconnect();
-        // Step 1: animate line 1 immediately
-        setTimeout(() => line1.classList.add('animated'), 100);
-        // Step 2: animate line 2 after line 1 completes (~2s)
-        setTimeout(() => line2.classList.add('animated'), 2200);
-        // Step 3: reveal dot-3 image after line 2 completes (~4s)
-        setTimeout(() => {
-          dotImg3.style.opacity = '1';
-          dotImg3.style.transform = 'scale(1.1)';
-          setTimeout(() => dotImg3.style.transform = 'scale(1)', 400);
-        }, 4300);
-      }
+  /* ------------------------------------------------------------------ *
+   * Scroll-spy for the nav pill
+   * ------------------------------------------------------------------ */
+  var spyLinks = $$('[data-spy]');
+  var spyTicking = false;
+  function spyUpdate() {
+    spyTicking = false;
+    var line = window.innerHeight * 0.4, active = '';
+    spyLinks.forEach(function (a) {
+      var s = document.getElementById(a.dataset.spy);
+      if (!s) return;
+      var r = s.getBoundingClientRect();
+      if (r.top <= line && r.bottom > line) active = a.dataset.spy;
     });
-  }, { threshold: 0.5 });
-
-  observer.observe(line1);
-})();
-
-// ── Album modal ──
-const albums = {
-  'ls-work': {
-    title: 'กระบวนการทำงาน',
-    sub: 'Lucas Strategy Co., Ltd. · Apr – Oct 2024',
-    images: [1,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18].map(n => `ls-work/${n}.png`)
-  },
-  'insysc-ux-work': {
-    title: 'กระบวนการทำงาน',
-    sub: 'Intelligence System Corporation · Jun – Oct 2568',
-    images: [
-      'insysc-ux/1.png','insysc-ux/2.png','insysc-ux/rfid-detail.png',
-      ...Array.from({length: 17}, (_, i) => `work-gallery/${i + 1}.jpg`)
-    ],
-    docs: [
-      { name: 'Toyota Warehouse RFID Solution', file: 'insysc-ux/docs/toyota-rfid.pdf' },
-      { name: 'Warehouse Solutions — One Page 1', file: 'insysc-ux/docs/warehouse-sol-1.pdf' },
-      { name: 'Warehouse Solutions — One Page 2', file: 'insysc-ux/docs/warehouse-sol-2.pdf' }
-    ]
-  },
-  'commission': {
-    title: 'Commission Display System',
-    sub: 'Delivered · Real-time Commission Tracking · 5 สาขา',
-    images: [1,2,3,4,5,6,7,8,9].map(n => `commission/${n}.jpg`)
-  },
-  'safety-wh': {
-    title: 'Safety Warehouse Solution',
-    sub: 'Proof of Concept · Aruba BLE + RFID',
-    images: ['safety-wh/1.png','safety-wh/2.png','safety-wh/3.png','safety-wh/4.jpg','safety-wh/5.jpg']
-  },
-  'smart-vision': {
-    title: 'Smart Vision Camera Solution',
-    sub: 'Proof of Concept · Industrial Camera · QR Mapping',
-    images: ['smart-vision/1.png','smart-vision/1758.jpg','smart-vision/1733.jpg','smart-vision/1735.jpg','smart-vision/2207.jpg','smart-vision/2217.jpg','smart-vision/2219.jpg']
-  },
-  'saas-laundry': {
-    title: 'SaaS Laundry Management',
-    sub: 'On-Going · Paused · In-House Product',
-    images: ['saas-laundry/1.png']
-  },
-  'tmk-work': {
-    title: 'TMK — กระบวนการทำงาน',
-    sub: 'Agricultural Trading System · Jun 2568 – ปัจจุบัน',
-    images: [
-      'tmk-work/ui-1.png',
-      'tmk-work/ui-2.png',
-      'tmk-work/ui-3.png',
-      'tmk-work/ui-4.png',
-      'tmk-work/bpmn.png',
-      'tmk-work/usecase-5.png',
-      'tmk-work/usecase-9.png',
-      'tmk-work/usecase-10.png'
-    ]
-  },
-  'tmk-photos': {
-    title: 'TMK — ประมวลภาพการทำงาน',
-    sub: 'Agricultural Trading System · ภาพบรรยากาศและการทำงานจริง',
-    images: [1,2,3,4,5,6,7,8,9,10,11,12].map(n => `tmk-photos/${n}.jpg`)
+    spyLinks.forEach(function (a) { a.classList.toggle('is-active', a.dataset.spy === active); });
   }
-};
+  window.addEventListener('scroll', function () { if (!spyTicking) { spyTicking = true; requestAnimationFrame(spyUpdate); } }, { passive: true });
+  spyUpdate();
 
-window.openAlbum = (key) => {
-  const album = albums[key];
-  if (!album) return;
+  /* ------------------------------------------------------------------ *
+   * Reveal on scroll (blur + rise)
+   * ------------------------------------------------------------------ */
+  var rvs = $$('.rv');
+  if ('IntersectionObserver' in window && !reduce.matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    rvs.forEach(function (el) { io.observe(el); });
+  } else {
+    rvs.forEach(function (el) { el.classList.add('in'); });
+  }
 
-  const imgSection = album.images.length > 0
-    ? `<div class="gs-track" id="album-track-${key}" style="margin-top:14px">
-        ${album.images.map(src => `<img src="${src}" class="gs-img" onclick="openLightbox(this)" alt=""/>`).join('')}
-       </div>
-       <div class="gs-controls">
-         <button class="gs-btn" onclick="slideGallery('album-track-${key}',-1)">‹</button>
-         <button class="gs-btn" onclick="slideGallery('album-track-${key}',1)">›</button>
-       </div>`
-    : `<div style="margin-top:14px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.18);border-radius:10px;padding:24px;text-align:center;font-size:.8rem;color:rgba(255,255,255,.3)">[ รูปผลงาน — จะแนบภายหลัง ]</div>`;
+  /* ------------------------------------------------------------------ *
+   * Hero scroll story: the sky frame folds into a header band
+   * ------------------------------------------------------------------ */
+  var story = $('.story');
+  var frame = $('#frame');
+  var copy1 = $('#heroCopy');
+  var copy2 = $('#heroCopy2');
+  var card = $('#heroCard');
+  var grass = $('#grass');
+  var hint = $('#scrollHint');
+  var veil = $('#heroVeil');
+  var bfly = $('#bfly'), bv = null, bDur = 0, bState = 0; // 0 idle, 1 loading, 2 ready, -1 unsupported
 
-  const docSection = album.docs && album.docs.length > 0
-    ? `<div style="margin-top:16px">
-        <p style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:10px">เอกสารประกอบ</p>
-        <div style="display:flex;flex-direction:column;gap:8px">
-          ${album.docs.map(d => `
-            <a href="${d.file}" target="_blank" style="display:inline-flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;font-size:.84rem;color:rgba(255,255,255,.8);text-decoration:none;transition:background .2s" onmouseover="this.style.background='rgba(255,255,255,.12)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8" width="18" height="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              ${d.name}
-            </a>`).join('')}
-        </div>
-      </div>`
-    : '';
+  function bflySrc() {
+    var ua = navigator.userAgent;
+    var ios = /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var safari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(ua);
+    if (ios || safari) return 'assets/video/butterflies.mov';
+    var t = document.createElement('video');
+    return t.canPlayType && t.canPlayType('video/webm; codecs="vp9"') ? 'assets/video/butterflies.webm' : '';
+  }
+  function bflyLoad() {
+    if (bState !== 0 || !bfly || reduce.matches) return;
+    var c = navigator.connection;
+    var src = bflySrc();
+    if (!src || (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')))) { bState = -1; return; }
+    bState = 1;
+    bv = document.createElement('video');
+    bv.muted = true; bv.defaultMuted = true; bv.playsInline = true; bv.preload = 'auto';
+    bv.setAttribute('muted', ''); bv.setAttribute('playsinline', ''); bv.setAttribute('aria-hidden', 'true'); bv.tabIndex = -1;
+    bv.disablePictureInPicture = true;
+    bv.addEventListener('loadedmetadata', function () { bDur = bv.duration || 0; });
+    bv.addEventListener('canplay', function () { bState = 2; if (storyOn) apply(cur); }, { once: true });
+    bv.addEventListener('error', function () { bState = -1; bfly.remove(); });
+    bv.src = src;
+    bfly.appendChild(bv);
+  }
+  function bflyUpdate(p) {
+    if (!bfly) return;
+    var o = clamp((p - 0.01) / 0.14, 0, 1) * (1 - clamp((p - 0.72) / 0.22, 0, 1));
+    bfly.style.opacity = o.toFixed(3);
+    bfly.style.visibility = o > 0.01 ? 'visible' : 'hidden';
+    bfly.style.transform = 'translateY(' + (30 - p * 52).toFixed(2) + '%) scale(' + (1 + p * 0.12).toFixed(3) + ')';
+    if (p > 0.005 && bState === 0) bflyLoad();
+    if (bState === 2 && bDur && o > 0.01 && !bv.seeking) {
+      var t = clamp(p / 0.9, 0, 1) * (bDur - 0.05);
+      if (Math.abs(bv.currentTime - t) > 0.025) bv.currentTime = t;
+    }
+  }
+  window.addEventListener('load', function () { if (!reduce.matches) setTimeout(function () { if ('requestIdleCallback' in window) requestIdleCallback(bflyLoad, { timeout: 2500 }); else bflyLoad(); }, 1800); });
+  var sky = $('.sky', frame);
 
-  const linkBtn = album.pdf
-    ? `<a href="${album.pdf}" target="_blank" style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 16px;background:rgba(37,99,235,.2);border:1px solid rgba(37,99,235,.4);border-radius:8px;font-size:.82rem;color:#93c5fd;font-weight:600;text-decoration:none">📄 ดูเอกสารวิจัย MITIJ ↗</a>`
-    : album.link
-    ? `<a href="${album.link}" target="_blank" style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 16px;background:rgba(37,99,235,.2);border:1px solid rgba(37,99,235,.4);border-radius:8px;font-size:.82rem;color:#93c5fd;font-weight:600;text-decoration:none">🌐 เปิดเว็บไซต์ ↗</a>`
-    : '';
+  var storyOn = false;
+  var M = { vh: 0, vw: 0, full: 0, compact: 0, D: 0, top: 0 };
+  var cur = 0;       // smoothed progress
+  var raf = 0;
 
-  modalContent.innerHTML = `
-    <div style="margin-bottom:18px">
-      <div style="font-size:.72rem;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">${album.sub}</div>
-      <h3 style="font-size:1.3rem;font-weight:700;color:#fff">${album.title}</h3>
-      ${linkBtn}
-    </div>
-    ${imgSection}
-    ${docSection}
-  `;
-  modalOverlay.classList.add('open');
-};
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
-// ── Slideshow scroll ──
-window.slideGallery = (trackId, dir) => {
-  const track = document.getElementById(trackId);
-  if (!track) return;
-  track.scrollBy({ left: dir * 220, behavior: 'smooth' });
-};
+  function measure() {
+    if (!storyOn) return;
+    var vh = window.innerHeight, vw = window.innerWidth;
+    M.vh = vh; M.vw = vw;
+    M.full = Math.max(620, vh - 24);
+    M.compact = vw < 640 ? 236 : clamp(Math.round(vh * 0.34), 260, 340);
+    // scroll distance == height the frame loses, so the content below follows the frame with no blank band
+    M.D = Math.round(M.full - M.compact);
+    root.style.setProperty('--compact', M.compact + 'px');
+    story.style.height = (M.D + M.compact + 12) + 'px';
+    story.style.minHeight = '0';
+    M.top = story.getBoundingClientRect().top + window.scrollY;
+  }
 
-// ── Lightbox Slideshow ──
-let lbImages = [];
-let lbIndex  = 0;
+  function apply(p) {
+    var e = ease(p);
+    // frame height follows the real scroll 1:1 (not the eased value) so nothing drifts away from it
+    frame.style.setProperty('--fh', (M.full + (M.compact - M.full) * target()).toFixed(1) + 'px');
 
-function lbRender() {
-  const img   = document.getElementById('lightboxImg');
-  const counter = document.getElementById('lbCounter');
-  const dots  = document.getElementById('lbDots');
-  img.src     = lbImages[lbIndex];
-  counter.textContent = `${lbIndex + 1} / ${lbImages.length}`;
-  dots.innerHTML = lbImages.map((_, i) =>
-    `<div class="lb-dot ${i === lbIndex ? 'active' : ''}" onclick="lbGoTo(${i})"></div>`
-  ).join('');
-}
+    var t1 = clamp(p / 0.28, 0, 1);
+    copy1.style.opacity = String(1 - t1);
+    copy1.style.filter = 'blur(' + (t1 * 14).toFixed(1) + 'px)';
+    copy1.style.transform = 'translateY(' + (-t1 * 70).toFixed(1) + 'px)';
+    copy1.style.visibility = t1 >= 1 ? 'hidden' : 'visible';
 
-window.openLightbox = (clickedImg) => {
-  // collect all gs-img siblings in same track
-  const track = clickedImg.closest('.gs-track') || clickedImg.parentElement;
-  const imgs  = track ? [...track.querySelectorAll('.gs-img')] : [clickedImg];
-  lbImages    = imgs.map(i => i.src);
-  lbIndex     = imgs.indexOf(clickedImg);
-  if (lbIndex < 0) lbIndex = 0;
-  lbRender();
-  document.getElementById('lightboxOverlay').classList.add('open');
-};
+    var t2 = clamp((p - 0.52) / 0.38, 0, 1);
+    copy2.style.opacity = String(t2);
+    copy2.style.filter = 'blur(' + ((1 - t2) * 12).toFixed(1) + 'px)';
+    copy2.style.transform = 'translateY(calc(-50% + ' + ((1 - t2) * 26).toFixed(1) + 'px))';
+    copy2.setAttribute('aria-hidden', t2 > 0.5 ? 'false' : 'true');
 
-window.lbNav = (dir) => {
-  lbIndex = (lbIndex + dir + lbImages.length) % lbImages.length;
-  lbRender();
-};
+    if (card) {
+      var tc = clamp(p / 0.22, 0, 1);
+      card.style.transform = 'translateX(-50%) translateY(' + (-tc * M.full * 0.2).toFixed(1) + 'px) scale(' + (1 - tc * 0.03).toFixed(3) + ')';
+      card.style.opacity = String(Math.pow(1 - tc, 1.6));
+      card.style.filter = 'blur(' + (tc * 8).toFixed(1) + 'px)';
+      var bd = tc > 0.001 ? 'none' : '';
+      card.style.backdropFilter = bd; card.style.webkitBackdropFilter = bd;
+      card.style.visibility = tc >= 1 ? 'hidden' : 'visible';
+    }
+    var tg = clamp(p / 0.55, 0, 1);
+    grass.style.transform = 'translateY(' + (tg * 3).toFixed(2) + '%)';
+    grass.style.opacity = String(1 - Math.pow(tg, 1.15));
+    sky.style.transform = 'translateY(' + (-p * 3).toFixed(2) + '%)';
+    hint.style.opacity = String(1 - clamp(p / 0.08, 0, 1));
+    if (veil) veil.style.opacity = String(Math.max(1 - t1, 0.7 * t2));
+    bflyUpdate(p);
+  }
 
-window.lbGoTo = (i) => { lbIndex = i; lbRender(); };
+  function target() { return clamp((window.scrollY - M.top) / M.D, 0, 1); }
 
-window.closeLightbox = () => {
-  document.getElementById('lightboxOverlay').classList.remove('open');
-};
+  function tick() {
+    raf = 0;
+    var t = target();
+    var d = t - cur;
+    if (Math.abs(d) < 0.0006 || (t === 0 && cur < 0.03)) { cur = t; apply(cur); return; }
+    cur += d * 0.14;
+    apply(cur);
+    raf = requestAnimationFrame(tick);
+  }
+  function place() { if (storyOn && !raf) raf = requestAnimationFrame(tick); }
 
-document.addEventListener('keydown', e => {
-  if (!document.getElementById('lightboxOverlay').classList.contains('open')) return;
-  if (e.key === 'Escape')      closeLightbox();
-  if (e.key === 'ArrowRight')  lbNav(1);
-  if (e.key === 'ArrowLeft')   lbNav(-1);
-});
+  function enableStory() {
+    if (storyOn || reduce.matches) return;
+    storyOn = true;
+    root.classList.add('js-story');
+    measure();
+    cur = target();
+    apply(cur);
+  }
+  function disableStory() {
+    if (!storyOn) return;
+    storyOn = false;
+    root.classList.remove('js-story');
+    story.style.height = '';
+    story.style.minHeight = '';
+    frame.style.removeProperty('--fh');
+    [copy1, copy2, card, grass, sky, hint, veil, bfly].forEach(function (el) { if (el) { el.removeAttribute('style'); } });
+  }
 
-const closeModal = () => modalOverlay.classList.remove('open');
-modalClose.addEventListener('click', closeModal);
-modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  window.addEventListener('scroll', place, { passive: true });
+  var lastW = window.innerWidth, lastH = window.innerHeight;
+  window.addEventListener('resize', function () {
+    var w = window.innerWidth, h = window.innerHeight;
+    // ignore small vertical changes (mobile browser chrome showing/hiding)
+    if (w === lastW && Math.abs(h - lastH) < 120) return;
+    lastW = w; lastH = h;
+    measure(); cur = target(); apply(cur);
+  });
+  window.addEventListener('load', function () { measure(); place(); });
+  if (reduce.addEventListener) {
+    reduce.addEventListener('change', function () { reduce.matches ? disableStory() : enableStory(); });
+  }
+  enableStory();
 
-// ── Smooth active nav link ──
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a');
-const linkObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      navLinks.forEach(l => l.style.color = '');
-      const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
-      if (active) active.style.color = 'var(--blue-600)';
+  /* ------------------------------------------------------------------ *
+   * Tabs (How I work) with auto-play progress
+   * ------------------------------------------------------------------ */
+  var split = $('#tabs');
+  var tabs = $$('.tab', split);
+  var panels = $$('.tabpanel', split);
+  var demos = $$('.demo', split);
+  var bar = $('.tab-bar', split);
+  var barFill = document.createElement('i');
+  bar.appendChild(barFill);
+  var DUR = 7;
+  var idx = 0;
+  var auto = split.hasAttribute('data-autoplay') && !reduce.matches;
+  var visible = false;
+
+  bar.style.setProperty('--dur', DUR + 's');
+
+  function layoutBar() {
+    var t = tabs[idx];
+    bar.style.width = t.offsetWidth + 'px';
+    bar.style.transform = 'translateX(' + t.offsetLeft + 'px)';
+  }
+  function runBar() {
+    bar.classList.remove('run');
+    if (auto && visible) {
+      void bar.offsetWidth; // restart animation
+      bar.classList.add('run');
+    }
+  }
+  function select(i, focus) {
+    idx = (i + tabs.length) % tabs.length;
+    tabs.forEach(function (t, n) {
+      var on = n === idx;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (p, n) { p.hidden = n !== idx; p.classList.toggle('is-active', n === idx); });
+    demos.forEach(function (d, n) { d.classList.toggle('is-active', n === idx); });
+    if (focus) tabs[idx].focus();
+    layoutBar();
+    runBar();
+  }
+  tabs.forEach(function (t, n) {
+    t.addEventListener('click', function () { auto = false; select(n); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); auto = false; select(idx + 1, true); }
+      else if (k === 'ArrowLeft' || k === 'ArrowUp') { e.preventDefault(); auto = false; select(idx - 1, true); }
+      else if (k === 'Home') { e.preventDefault(); auto = false; select(0, true); }
+      else if (k === 'End') { e.preventDefault(); auto = false; select(tabs.length - 1, true); }
+    });
+  });
+  barFill.addEventListener('animationend', function () { if (auto) select(idx + 1); });
+  window.addEventListener('resize', layoutBar);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutBar);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      runBar();
+    }, { threshold: 0.35 }).observe(split);
+  } else { visible = true; }
+  select(0);
+
+
+  /* ------------------------------------------------------------------ *
+   * Other works: filter
+   * ------------------------------------------------------------------ */
+  var fbtns = $$('.fbtn');
+  var cards = $$('.oc');
+  var live = $('#ow-live');
+  fbtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.dataset.f, n = 0;
+      fbtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      cards.forEach(function (c) {
+        var show = f === 'all' || c.dataset.cat.split(' ').indexOf(f) > -1;
+        c.hidden = !show;
+        if (show) { n++; c.classList.add('in'); }
+      });
+      if (live) live.textContent = (root.dataset.lang === 'th' ? 'แสดง ' + n + ' รายการ' : 'Showing ' + n + ' items');
+    });
+  });
+
+  /* ------------------------------------------------------------------ *
+   * Lightbox
+   * ------------------------------------------------------------------ */
+  var lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap'), lbCount = $('#lbCount');
+  var lbPrev = $('#lbPrev'), lbNext = $('#lbNext'), lbClose = $('#lbClose');
+  var lbItems = [], lbIdx = 0, lbOpener = null;
+
+  function lbText(a) { return root.dataset.lang === 'th' ? (a.dataset.th || a.dataset.en || '') : (a.dataset.en || a.dataset.th || ''); }
+  function lbSrc(a) { return (root.dataset.lang === 'th' && a.dataset.hrefTh) || a.getAttribute('href'); }
+  function lbShow(i) {
+    lbIdx = (i + lbItems.length) % lbItems.length;
+    var a = lbItems[lbIdx];
+    var t = lbText(a);
+    lbImg.src = lbSrc(a);
+    lb.classList.toggle('lb-wide', a.hasAttribute('data-wide'));
+    var fig = lbImg.parentNode; if (fig) { fig.scrollLeft = 0; fig.scrollTop = 0; }
+    lbImg.alt = t;
+    lbCap.textContent = t;
+    lbCount.textContent = (lbIdx + 1) + ' / ' + lbItems.length;
+    [1, -1].forEach(function (d) {
+      var n = lbItems[(lbIdx + d + lbItems.length) % lbItems.length];
+      if (n && n !== a) { var p = new Image(); p.src = lbSrc(n); }
+    });
+  }
+  function lbOpen(g, anchor, opener) {
+    lbItems = $$('a.lb[data-g="' + g + '"]');
+    if (!lbItems.length) return;
+    lbOpener = opener || anchor || document.activeElement;
+    var multi = lbItems.length > 1;
+    lbPrev.hidden = lbNext.hidden = !multi;
+    lb.hidden = false;
+    document.body.classList.add('lb-open');
+    lbShow(anchor ? lbItems.indexOf(anchor) : 0);
+    lbClose.focus();
+  }
+  function lbShut() {
+    if (lb.hidden) return;
+    lb.hidden = true;
+    lbImg.removeAttribute('src');
+    document.body.classList.remove('lb-open');
+    if (lbOpener && lbOpener.focus) lbOpener.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a.lb') : null;
+    if (a && a.dataset.g) { e.preventDefault(); lbOpen(a.dataset.g, a, a); return; }
+    var o = e.target.closest ? e.target.closest('[data-open-g]') : null;
+    if (o) { e.preventDefault(); lbOpen(o.dataset.openG, null, o); }
+  });
+  window.lbRefresh = function () { if (!lb.hidden) lbShow(lbIdx); };
+  lbClose.addEventListener('click', lbShut);
+  lbPrev.addEventListener('click', function () { lbShow(lbIdx - 1); });
+  lbNext.addEventListener('click', function () { lbShow(lbIdx + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-fig')) lbShut(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); lbShut(); }
+    else if (e.key === 'ArrowRight' && lbItems.length > 1) { e.preventDefault(); lbShow(lbIdx + 1); }
+    else if (e.key === 'ArrowLeft' && lbItems.length > 1) { e.preventDefault(); lbShow(lbIdx - 1); }
+    else if (e.key === 'Tab') {
+      var f = [lbClose, lbPrev, lbNext].filter(function (b) { return !b.hidden; });
+      var i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
     }
   });
-}, { rootMargin: '-40% 0px -55% 0px' });
-sections.forEach(s => linkObserver.observe(s));
+  var tx = null;
+  lb.addEventListener('touchstart', function (e) { tx = e.changedTouches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (tx === null || lbItems.length < 2) return;
+    var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50) lbShow(lbIdx + (dx < 0 ? 1 : -1));
+  }, { passive: true });
 
-// ── Language Toggle ──
-function toggleLang() {
-  const html = document.documentElement;
-  const btn = document.getElementById('langToggle');
-  if (html.getAttribute('data-lang') === 'en') {
-    html.removeAttribute('data-lang');
-    html.setAttribute('data-lang', 'th');
-    btn.textContent = 'EN';
-  } else {
-    html.setAttribute('data-lang', 'en');
-    btn.textContent = 'TH';
+
+  /* ------------------------------------------------------------------ *
+   * Case studies: switch (Agricultural Trading System / CRM & DMS / Online Laboratory Accreditation System) and expand / collapse
+   * ------------------------------------------------------------------ */
+  var caseEl = $('#case');
+  if (caseEl) {
+    var cTabs = $$('.case-switch [role="tab"]', caseEl);
+    var cPanels = $$('.case-panel', caseEl);
+    var cMores = $$('.case-more', caseEl);
+    var cBtns = $$('.case-btn', caseEl);
+    var cOpen = false;
+    var cNames = { agri: 'agri', tmk: 'agri', crm: 'crm', lab: 'lab' };
+
+    function cSetOpen(open, instant) {
+      cOpen = open;
+      if (instant) caseEl.classList.add('no-anim');
+      caseEl.dataset.open = open ? 'true' : 'false';
+      cMores.forEach(function (m) { if (open) m.removeAttribute('inert'); else m.setAttribute('inert', ''); });
+      cBtns.forEach(function (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+      if (instant) { void caseEl.offsetHeight; caseEl.classList.remove('no-anim'); }
+    }
+    function cSelect(name, focus) {
+      name = cNames[name] || 'agri';
+      caseEl.dataset.active = name;
+      cTabs.forEach(function (t) {
+        var on = t.dataset.case === name;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      cPanels.forEach(function (p) { p.hidden = p.dataset.case !== name; });
+    }
+    function cScrollTop() {
+      caseEl.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+    }
+    function cToggle() {
+      var open = !cOpen;
+      cSetOpen(open, false);
+      if (!open) {
+        var r = caseEl.getBoundingClientRect();
+        if (r.top < 0 || r.top > 120) cScrollTop();
+      }
+    }
+    cSetOpen(false, true);
+    cSelect(caseEl.dataset.active || 'agri', false);
+
+    cBtns.forEach(function (b) { b.addEventListener('click', cToggle); });
+    cTabs.forEach(function (t, i) {
+      t.addEventListener('click', function () {
+        cSelect(t.dataset.case, false);
+        try { history.replaceState(null, '', '#case-' + t.dataset.case); } catch (e) { /* ignore */ }
+      });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (e.key === 'Home') d = -99; else if (e.key === 'End') d = 99;
+        if (!d) return;
+        e.preventDefault();
+        var n = clamp(d === -99 ? 0 : d === 99 ? cTabs.length - 1 : (i + d + cTabs.length) % cTabs.length, 0, cTabs.length - 1);
+        cSelect(cTabs[n].dataset.case, true);
+        try { history.replaceState(null, '', '#case-' + cTabs[n].dataset.case); } catch (er) { /* ignore */ }
+      });
+    });
+
+    function cFromHash(scroll) {
+      var m = /^#case-(agri|tmk|crm|lab)$/.exec(location.hash);
+      if (!m) return false;
+      cSelect(m[1], false);
+      cSetOpen(true, !scroll);
+      if (scroll) cScrollTop();
+      else setTimeout(cScrollTop, 350);
+      return true;
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href^="#case-"]') : null;
+      if (!a) return;
+      var m = /^#case-(agri|tmk|crm|lab)$/.exec(a.getAttribute('href'));
+      if (!m) return;
+      e.preventDefault();
+      try { history.pushState(null, '', a.getAttribute('href')); } catch (er) { /* ignore */ }
+      cFromHash(true);
+    });
+    window.addEventListener('hashchange', function () { cFromHash(true); });
+    if (/^#case-(agri|tmk|crm|lab)$/.test(location.hash)) window.addEventListener('load', function () { cFromHash(false); });
   }
-}
+
+  /* ------------------------------------------------------------------ *
+   * Init
+   * ------------------------------------------------------------------ */
+  setLang(root.dataset.lang === 'th' ? 'th' : 'en', false);
+  window.__ready = true;
+})();
